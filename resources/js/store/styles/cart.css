@@ -1,0 +1,139 @@
+/* Cart page only */
+@media (max-width: 768px) {
+  body.is-cart .cart-layout {
+                display: block !important;
+            }
+  body.is-cart .cart-list {
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+            }
+  body.is-cart .cart-row {
+                display: grid !important;
+                grid-template-columns: 76px 1fr !important;
+                grid-template-areas:
+                    "pic info"
+                    "pic qty"
+                    "pic subtotal";
+                column-gap: 12px;
+                row-gap: 8px;
+                align-items: start;
+                position: relative;
+                padding: 14px 36px 14px 14px !important;
+                box-sizing: border-box;
+            }
+  body.is-cart .cart-row .pic {
+                grid-area: pic;
+                width: 76px !important;
+                height: 76px !important;
+                min-width: 76px !important;
+                flex: none !important;
+                overflow: hidden;
+                border-radius: 10px;
+            }
+  body.is-cart .cart-row .pic img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: cover;
+                display: block;
+            }
+  body.is-cart .cart-row .info {
+                grid-area: info;
+                min-width: 0 !important;
+                width: 100%;
+            }
+  body.is-cart .cart-row .info .name {
+                display: block;
+                font-size: 15px;
+                line-height: 1.35;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+                white-space: normal !important;
+            }
+  body.is-cart .cart-row .info .variant {
+                font-size: 13px;
+                line-height: 1.4;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+                white-space: normal !important;
+                margin-top: 4px;
+            }
+  body.is-cart .cart-row .qty {
+                grid-area: qty;
+                justify-self: start;
+                display: inline-flex;
+                align-items: center;
+            }
+  body.is-cart .cart-row .qty button {
+                width: 34px;
+                height: 34px;
+                min-width: 34px;
+            }
+  body.is-cart .cart-row .qty input {
+                width: 38px;
+                height: 34px;
+                text-align: center;
+                padding: 0;
+            }
+  body.is-cart .cart-row .subtotal {
+                grid-area: subtotal;
+                justify-self: start;
+                font-size: 15px;
+                white-space: nowrap;
+            }
+  body.is-cart .cart-row .remove {
+                position: absolute !important;
+                top: 10px;
+                right: 10px;
+                left: auto !important;
+                bottom: auto !important;
+                width: 28px;
+                height: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+  body.is-cart .cart-layout form > div[style*="display: flex"] {
+                flex-direction: column !important;
+            }
+  body.is-cart .cart-layout form > div[style*="display: flex"] .btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+  body.is-cart .cart-summary {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box;
+                margin-top: 20px;
+                padding: 18px 16px !important;
+                overflow: hidden;
+            }
+  body.is-cart .cart-summary .cart-line {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                flex-wrap: nowrap;
+            }
+  body.is-cart .cart-summary .cart-line span:first-child {
+                min-width: 0;
+            }
+  body.is-cart .cart-summary .cart-line span:last-child {
+                white-space: nowrap;
+                flex: none;
+            }
+  body.is-cart .cart-summary .btn--block {
+                width: 100%;
+            }
+}
+@media (max-width: 380px) {
+  body.is-cart .cart-row {
+                grid-template-columns: 64px 1fr !important;
+                padding: 12px 34px 12px 12px !important;
+            }
+  body.is-cart .cart-row .pic {
+                width: 64px !important;
+                height: 64px !important;
+                min-width: 64px !important;
+            }
+}

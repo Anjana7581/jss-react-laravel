@@ -1,0 +1,4 @@
+# Uploaded images (products, categories, banners, logo) are tracked in git
+# so every developer and the live site get the same photos.
+.DS_Store
+Thumbs.db
