@@ -29,7 +29,41 @@ export default function Orders() {
                                     <span className="muted">{o.created_at}</span>
                                     {o.items.slice(0, 3).map((item, i) => (
                                         <span key={i} style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 6, fontSize: 13 }}>
-                                            {item.image && <img src={item.image} alt="" style={{ width: 32, height: 32, objectFit: 'cover', borderRadius: 6, border: '1px solid #eee', flex: 'none' }} />}
+                                            {item.image && (
+                                                item.product_slug ? (
+                                                    <Link
+                                                        to={`/product/${encodeURIComponent(item.product_slug)}`}
+                                                        style={{ display: 'block', flex: 'none' }}
+                                                        title={`View ${item.name}`}
+                                                    >
+                                                        <img
+                                                            src={item.image}
+                                                            alt={item.name}
+                                                            style={{
+                                                                width: 32,
+                                                                height: 32,
+                                                                objectFit: 'cover',
+                                                                borderRadius: 6,
+                                                                border: '1px solid #eee',
+                                                                cursor: 'pointer'
+                                                            }}
+                                                        />
+                                                    </Link>
+                                                ) : (
+                                                    <img
+                                                        src={item.image}
+                                                        alt={item.name}
+                                                        style={{
+                                                            width: 32,
+                                                            height: 32,
+                                                            objectFit: 'cover',
+                                                            borderRadius: 6,
+                                                            border: '1px solid #eee',
+                                                            flex: 'none'
+                                                        }}
+                                                    />
+                                                )
+                                            )}
                                             <span>{item.qty} × {item.name} {item.variant_label && <strong>({item.variant_label})</strong>}</span>
                                         </span>
                                     ))}

@@ -49,6 +49,11 @@ class MenuHelper
                 'path' => '/notifications',
             ],
             [
+                'icon' => 'chat',
+                'name' => 'Reviews',
+                'path' => '/admin/reviews',
+            ],
+            [
                 'icon' => 'user-profile', // kept for Users only
                 'name' => 'Users',
                 'path' => '/admin/users',

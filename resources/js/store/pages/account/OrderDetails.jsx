@@ -57,21 +57,36 @@ export default function OrderDetails() {
 
                     <div className="acct-card">
                         <h2>Ordered Products</h2>
-                        {o.items.map((item, i) => (
-                            <div className="line-item" key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                                {item.image && (
-                                    <div style={{ width: 64, height: 64, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #eee', borderRadius: 8, background: '#fff', padding: 4 }}>
-                                        <img src={item.image} alt="" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                        {o.items.map((item, i) => {
+                            const productSlug = item.product_slug || item.slug || item.product?.slug;
+                            const image = item.image && (
+                                <img
+                                    src={item.image}
+                                    alt={item.name || 'Product'}
+                                    style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+                                />
+                            );
+
+                            return (
+                                <div className="line-item" key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+                                    {item.image && (
+                                        <div style={{ width: 64, height: 64, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #eee', borderRadius: 8, background: '#fff', padding: 4 }}>
+                                            {productSlug ? (
+                                                <Link to={`/product/${encodeURIComponent(productSlug)}`} aria-label={`View ${item.name}`} style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                                                    {image}
+                                                </Link>
+                                            ) : image}
+                                        </div>
+                                    )}
+                                    <div style={{ flex: 1 }}>
+                                        <strong>{item.name}</strong>
+                                        {item.variant_label && <span style={{ display: 'inline-block', marginTop: 4, padding: '2px 10px', border: '1px solid #d1d5db', borderRadius: 999, fontSize: 13, fontWeight: 600 }}>Colour: {item.variant_label}</span>}
+                                        <span className="muted" style={{ display: 'block' }}>SKU: {item.sku} · Qty: {item.qty} × {rupees(item.price)}</span>
                                     </div>
-                                )}
-                                <div style={{ flex: 1 }}>
-                                    <strong>{item.name}</strong>
-                                    {item.variant_label && <span style={{ display: 'inline-block', marginTop: 4, padding: '2px 10px', border: '1px solid #d1d5db', borderRadius: 999, fontSize: 13, fontWeight: 600 }}>Colour: {item.variant_label}</span>}
-                                    <span className="muted" style={{ display: 'block' }}>SKU: {item.sku} · Qty: {item.qty} × {rupees(item.price)}</span>
+                                    <strong>{rupees(item.line_total)}</strong>
                                 </div>
-                                <strong>{rupees(item.line_total)}</strong>
-                            </div>
-                        ))}
+                            );
+                        })}
 
                         <div className="totals">
                             <div><span>Subtotal</span><span>{rupees(o.subtotal)}</span></div>

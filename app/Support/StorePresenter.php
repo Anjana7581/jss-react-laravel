@@ -140,32 +140,58 @@ class StorePresenter
     /*  Products                                                           */
     /* ------------------------------------------------------------------ */
 
-    public static function productCard(Product $p): array
-    {
-        $variants = $p->relationLoaded('variants') ? $p->variants : collect();
-        $vCount = $variants->count();
-        $available = $vCount ? (int) $variants->sum('stock') : (int) $p->stock;
 
-        return [
-            'id' => $p->id,
-            'slug' => $p->slug,
-            'name' => $p->name,
-            'image' => $p->image_url ?? asset('storefront/img/placeholder.svg'),
-            'brand' => $p->brand?->name ?? $p->category?->name,
-            'price' => (float) $p->final_price,
-            'original_price' => (float) $p->price,
-            'on_sale' => (bool) $p->on_sale,
-            'discount_percent' => (int) $p->discount_percent,
-            'badge' => $p->badge,
-            'is_new' => (bool) $p->created_at?->gt(now()->subDays(30)),
-            'available' => $available,
-            'variants' => $variants->map(fn ($v) => [
+public static function productCard(Product $p): array
+{
+    $variants = $p->relationLoaded('variants') ? $p->variants : collect();
+
+    $vCount = $variants->count();
+
+    $available = $vCount
+        ? (int) $variants->sum('stock')
+        : (int) $p->stock;
+
+    return [
+        'id' => $p->id,
+        'slug' => $p->slug,
+        'name' => $p->name,
+        'image' => $p->image_url ?? asset('storefront/img/placeholder.svg'),
+        'brand' => $p->brand?->name ?? $p->category?->name,
+        'price' => (float) $p->final_price,
+        'original_price' => (float) $p->price,
+        'on_sale' => (bool) $p->on_sale,
+        'discount_percent' => (int) $p->discount_percent,
+        'badge' => $p->badge,
+        'is_new' => (bool) $p->created_at?->gt(now()->subDays(30)),
+        'available' => $available,
+
+        'variants' => $variants->map(function ($v) use ($p) {
+            $basePrice = $v->price !== null
+                ? (float) $v->price
+                : (float) $p->price;
+
+            $salePrice = $v->sale_price !== null
+                ? (float) $v->sale_price
+                : null;
+
+            $finalPrice = $salePrice !== null
+                && $salePrice > 0
+                && $salePrice < $basePrice
+                    ? $salePrice
+                    : $basePrice;
+
+            return [
+                'id' => (int) $v->id,
                 'name' => (string) $v->name,
-                'image' => $v->image_url,
+                'image' => $v->image_url ?: $p->image_url,
                 'stock' => (int) $v->stock,
-            ])->values()->all(),
-        ];
-    }
+                'price' => $finalPrice,
+                'original_price' => $basePrice,
+            ];
+        })->values()->all(),
+    ];
+}
+
 
     public static function productCards($products): array
     {
@@ -400,6 +426,8 @@ class StorePresenter
             'pincode' => $order->pincode,
             'notes' => $order->notes,
             'items' => $order->items->map(fn ($i) => [
+                'product_id' => $i->product?->id,
+                'product_slug' => $i->product?->slug,
                 'name' => $i->display_name,
                 'variant_label' => $i->variant_label,
                 'image' => $i->display_image,

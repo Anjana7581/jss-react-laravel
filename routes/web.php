@@ -142,11 +142,29 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('banners', BannerController::class)->except(['show']);
         Route::resource('users', UserController::class);
 
-        // ================= ADMIN PRODUCT REVIEWS =================
-        Route::get('reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
-        Route::post('reviews/{review}/approve', [AdminReviewController::class, 'approve'])->name('reviews.approve');
-        Route::post('reviews/{review}/reject', [AdminReviewController::class, 'reject'])->name('reviews.reject');
-        Route::delete('reviews/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
+
+// Product Review Management
+Route::get('reviews', [\App\Http\Controllers\Admin\ReviewController::class, 'index'])
+    ->name('reviews.index');
+
+Route::get('reviews/{review}', [\App\Http\Controllers\Admin\ReviewController::class, 'show'])
+    ->name('reviews.show');
+
+Route::get('reviews/{review}/edit', [\App\Http\Controllers\Admin\ReviewController::class, 'edit'])
+    ->name('reviews.edit');
+
+Route::put('reviews/{review}', [\App\Http\Controllers\Admin\ReviewController::class, 'update'])
+    ->name('reviews.update');
+
+Route::post('reviews/{review}/approve', [\App\Http\Controllers\Admin\ReviewController::class, 'approve'])
+    ->name('reviews.approve');
+
+Route::post('reviews/{review}/reject', [\App\Http\Controllers\Admin\ReviewController::class, 'reject'])
+    ->name('reviews.reject');
+
+Route::delete('reviews/{review}', [\App\Http\Controllers\Admin\ReviewController::class, 'destroy'])
+    ->name('reviews.destroy');
+
 
         Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
